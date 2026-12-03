@@ -29,7 +29,7 @@ EXPORT_DIR = "Exports"
 
 
 def presets() -> dict[str, dict]:
-    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((config.PRESETS_DIR / "export").glob("*.yaml"))}
+    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((config.PRESETS_DIR / "export").glob("*.yaml")) if not p.name.startswith("._")}
 
 
 @dataclass

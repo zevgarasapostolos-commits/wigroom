@@ -34,7 +34,7 @@
 
   function meter(used, total, status) {
     const p = total ? Math.min(100, Math.round((100 * used) / total)) : 0;
-    return `<span class="meter ${status || ""}"><span style="width:${p}%"></span></span>`;
+    return `<span class="meter${status ? " is-" + status : ""}"><span style="width:${p}%"></span></span>`;
   }
 
   // ---------------- Onboarding ----------------
@@ -259,7 +259,7 @@
     const H = X.history || [];
     if (!H.length) return "";
     return `<section class="card"><h2 class="card-title">${esc(t("ingest.history"))}</h2><table class="table"><tbody>${H.map(
-      (h) => `<tr><td>${esc(h.session)}</td><td>${esc(h.card)} → ${esc(h.project)}/${esc(h.label)}</td><td class="num">${h.files} · ${h.gb} GB</td><td>${h.safe ? `<span class="pill ok">${esc(t("ingest.safe_short"))}</span>` : `<span class="pill unresolved">${esc(t("ingest.check"))}</span>`}</td></tr>`
+      (h) => `<tr><td>${esc(h.session)}</td><td>${esc(h.card)} → ${esc(h.project)}/${esc(h.label)}</td><td class="num">${h.files} · ${h.gb} GB</td><td>${h.safe ? `<span class="pill is-ok">${esc(t("ingest.safe_short"))}</span>` : `<span class="pill unresolved">${esc(t("ingest.check"))}</span>`}</td></tr>`
     ).join("")}</tbody></table></section>`;
   }
 
@@ -361,7 +361,7 @@
             ${d.projects.map((p) => `<div class="muted small">${esc(p.name)}: ${gb(p.footage_bytes)} GB${p.proxies_bytes ? ` + ${gb(p.proxies_bytes)} GB proxies` : ""}</div>`).join("")}</td>
             <td>${meter(d.used, d.total, d.status)} <span class="muted small">${gb(d.used)} / ${gb(d.total)} GB</span></td>
             <td class="num">${gb(d.free)} GB</td><td class="num">${d.planned ? gb(d.free_after) + " GB" : "–"}</td>
-            <td><span class="pill ${d.status}">${esc(t("drives." + d.status))}</span> ${d.status === "ok" ? "" : `<span class="muted small drive-left">${esc(t("drives.left", { gb: (d.free_after / 1e9).toFixed(1), pct: d.total ? Math.round((100 * d.free_after) / d.total) : 0 }))}</span>`}</td></tr>`
+            <td><span class="pill is-${d.status}">${esc(t("drives." + d.status))}</span> ${d.status === "ok" ? "" : `<span class="muted small drive-left">${esc(t("drives.left", { gb: (d.free_after / 1e9).toFixed(1), pct: d.total ? Math.round((100 * d.free_after) / d.total) : 0 }))}</span>`}</td></tr>`
           )
           .join("")}</tbody></table>
           <p class="hint">${esc(t("drives.hint"))}</p></section>
@@ -525,7 +525,7 @@
     }
     if (X.ingest && X.ingest.progress && !X.ingest.report) lines.push(`<div class="job-line"><span class="dot run"></span>${esc(t("jobs.ingest"))}</div>`);
     const warn = (X.drives || []).filter((d) => !d.is_card && (d.status === "critical" || (d.status === "warn" && d.projects.length)));
-    for (const d of warn.slice(0, 3)) lines.push(`<div class="job-line"><span class="dot ${d.status}"></span>${esc(d.name)}: ${gb(d.free)} GB</div>`);
+    for (const d of warn.slice(0, 3)) lines.push(`<div class="job-line"><span class="dot is-${d.status}"></span>${esc(d.name)}: ${gb(d.free)} GB</div>`);
     const el = document.getElementById("side-status");
     if (el) el.innerHTML = lines.join("");
     if (U().S.view === "drives" && sidebar.n % 5 === 1) HS.screens.drives.render();

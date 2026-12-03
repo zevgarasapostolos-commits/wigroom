@@ -36,7 +36,7 @@ INGESTING = threading.Event()        # set while a card copies: proxies then yie
 
 
 def presets() -> dict[str, dict]:
-    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((config.PRESETS_DIR / "proxy").glob("*.yaml"))}
+    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((config.PRESETS_DIR / "proxy").glob("*.yaml")) if not p.name.startswith("._")}
 
 
 def proxy_path(project: Path, rel: str) -> Path:
